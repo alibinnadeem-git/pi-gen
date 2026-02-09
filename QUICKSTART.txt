@@ -1,0 +1,86 @@
+================================================================================
+  CUSTOM RASPBERRY PI OS BUILD - QUICK START
+================================================================================
+
+📖 READ FIRST: GETTING_STARTED.md or README_CUSTOM.md
+
+🚀 BUILD IN 2 STEPS:
+
+  1. ./setup-custom-build.sh
+  2. ./build-custom.sh
+
+⏱️  BUILD TIME: 30-60 minutes
+
+📦 OUTPUT: deploy/custom-raspios-lite-armhf-[date].img.xz
+
+================================================================================
+  WHAT'S INCLUDED
+================================================================================
+
+✓ Base: Raspberry Pi OS Lite (Debian Trixie)
+✓ Hostname: custom-pi
+✓ User: pi / Password: raspberry (⚠️ CHANGE ON FIRST BOOT!)
+✓ SSH: Enabled
+✓ Locale: en_US.UTF-8
+✓ Timezone: America/New_York
+
+Additional Packages:
+  - htop, tmux, vim
+  - git, curl, wget
+  - python3-pip, python3-venv
+
+Custom Features:
+  - Custom welcome message
+  - sysinfo command
+  - Helpful aliases (ll, update, temp)
+
+================================================================================
+  CUSTOMIZATION
+================================================================================
+
+Add Packages:      Edit stage2-custom/00-custom-packages/00-packages
+Change Settings:   Edit config file
+Add Scripts:       Create in stage2-custom/01-custom-setup/
+
+================================================================================
+  WRITING TO SD CARD
+================================================================================
+
+1. Extract:  unxz deploy/*.img.xz
+2. Write:    sudo dd if=deploy/*.img of=/dev/sdX bs=4M status=progress
+
+Replace /dev/sdX with your SD card device!
+
+================================================================================
+  FIRST BOOT
+================================================================================
+
+1. Boot Raspberry Pi
+2. SSH: ssh pi@custom-pi.local
+3. CHANGE PASSWORD: passwd
+4. Update: sudo apt update && sudo apt upgrade
+
+================================================================================
+  DOCUMENTATION
+================================================================================
+
+GETTING_STARTED.md        - Start here!
+README_CUSTOM.md          - Complete guide
+BUILD_INSTRUCTIONS.md     - Detailed instructions
+CUSTOM_BUILD_README.md    - Quick reference
+SUMMARY.md                - What was created
+
+================================================================================
+  TROUBLESHOOTING
+================================================================================
+
+Permission Errors:   chmod +x *.sh
+Docker Issues:       docker rm -v pigen_work
+Low Disk Space:      Need 20+ GB free
+Build Fails:         Check BUILD_INSTRUCTIONS.md
+
+================================================================================
+
+Ready to build? Run: ./setup-custom-build.sh
+
+================================================================================

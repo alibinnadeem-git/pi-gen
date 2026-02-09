@@ -1,0 +1,49 @@
+# Custom Raspberry Pi OS Build Configuration
+# Copy this file to 'config' and customize as needed
+
+# Image name - customize this to your preference
+IMG_NAME='custom-raspios'
+
+# Release name in /etc/issue.txt
+PI_GEN_RELEASE='Custom Pi Build'
+
+# Debian release version (trixie is current default)
+RELEASE='trixie'
+
+# Set your locale
+LOCALE_DEFAULT='en_US.UTF-8'
+
+# Set your hostname
+TARGET_HOSTNAME='custom-pi'
+
+# Keyboard settings (US layout)
+KEYBOARD_KEYMAP='us'
+KEYBOARD_LAYOUT='English (US)'
+
+# Timezone
+TIMEZONE_DEFAULT='America/New_York'
+
+# First user configuration
+FIRST_USER_NAME='pi'
+FIRST_USER_PASS='raspberry'
+
+# Disable first boot user rename for easier testing
+# WARNING: This creates a security risk - change password after first boot!
+DISABLE_FIRST_BOOT_USER_RENAME=1
+
+# Enable SSH by default for remote access
+ENABLE_SSH=1
+
+# WiFi country code (set to your country - US example)
+WPA_COUNTRY='US'
+
+# Deployment settings
+DEPLOY_COMPRESSION='xz'
+COMPRESSION_LEVEL=6
+
+# Enable cloud-init
+ENABLE_CLOUD_INIT=1
+
+# Build only up to stage 2 (Lite system) with custom additions
+# Remove SKIP files to build full desktop if needed
+STAGE_LIST="stage0 stage1 stage2 stage2-custom"
