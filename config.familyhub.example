@@ -1,0 +1,35 @@
+# FamilyHub OS Build Configuration Example
+# Copy this file to 'config' and customize as needed
+# cp config.familyhub.example config
+
+# Image name
+IMG_NAME='familyhub-os'
+
+# Release info
+PI_GEN_RELEASE="FamilyHub OS"
+
+# First user configuration
+FIRST_USER_NAME="pi"
+FIRST_USER_PASS="raspberry"
+
+# Enable SSH by default (for initial setup)
+ENABLE_SSH=1
+
+# Locale settings
+TIMEZONE_DEFAULT="America/Los_Angeles"
+KEYBOARD_KEYMAP="us"
+KEYBOARD_LAYOUT="English (US)"
+
+# Target hardware (ARMv6 for Pi 1)
+TARGET_HOSTNAME="familyhub"
+
+# Skip stages we don't need
+# stage0: Bootstrap (required)
+# stage1: Base system (required)
+# stage2: Lite additions (required)
+# stage-familyhub: FamilyHub specific (required)
+# stage3+: Desktop components (skip)
+SKIP_IMAGES="stage3,stage4,stage5"
+
+# Build only up to our custom stage
+export STAGE_LIST="stage0 stage1 stage2 stage-familyhub"

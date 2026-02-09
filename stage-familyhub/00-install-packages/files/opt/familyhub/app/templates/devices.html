@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-head">
+  <h1>Devices</h1>
+</div>
+
+<section class="card">
+  <h2>Add MQTT Device</h2>
+  <form method="post" action="/devices/add" class="form-grid">
+    <label>Name
+      <input name="name" placeholder="e.g., Living Room Light" />
+    </label>
+    <label>Kind
+      <select name="kind">
+        <option value="light">Light</option>
+        <option value="switch">Switch</option>
+        <option value="sensor">Sensor</option>
+        <option value="custom" selected>Custom</option>
+      </select>
+    </label>
+    <label>State Topic (optional)
+      <input name="topic_state" placeholder="home/lr/light/state" />
+    </label>
+    <label>Set Topic (required)
+      <input name="topic_set" placeholder="home/lr/light/set" />
+    </label>
+    <button class="btn">Add</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Device Tiles</h2>
+  {% if devices|length == 0 %}
+    <div class="muted">No devices added.</div>
+  {% else %}
+    <div class="tiles">
+      {% for d in devices %}
+        <div class="tile">
+          <div class="tile-h">
+            <b>{{ d.name }}</b>
+            <span class="muted">{{ d.kind }}</span>
+          </div>
+          <div class="muted">State: {{ d.last_state or "unknown" }}</div>
+          <form method="post" action="/devices/set/{{ d.id }}" class="row">
+            <input name="value" placeholder="ON / OFF / 0-100" />
+            <button class="btn">Send</button>
+          </form>
+          <form method="post" action="/devices/delete/{{ d.id }}">
+            <button class="btn btn-ghost">Remove</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+
+{% endblock %}

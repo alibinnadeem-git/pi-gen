@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="layout">
+  <section class="card calendar-card">
+    <div class="card-h">
+      <h2>Today</h2>
+      <div class="muted">{{ now }}</div>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3>Schedule</h3>
+        {% if events|length == 0 %}
+          <div class="muted">No events today.</div>
+        {% else %}
+          <ul class="list">
+            {% for e in events %}
+              <li>
+                <span class="pill" style="background: {{ e.cal_color or '#444' }}"></span>
+                <b>{{ e.title }}</b>
+                <span class="muted">{{ e.start_ts }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div>
+        <h3>Announcements</h3>
+        {% if announcements|length == 0 %}
+          <div class="muted">No announcements.</div>
+        {% else %}
+          <ul class="list">
+            {% for a in announcements %}
+              <li><b>{{ a.title }}</b><div class="muted">{{ a.body }}</div></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <aside class="stack">
+    <section class="card">
+      <div class="card-h">
+        <h2>Quick</h2>
+      </div>
+      <div class="quick-grid">
+        <a class="quick" href="/calendar">+ Event</a>
+        <a class="quick" href="/tasks">+ Task</a>
+        <a class="quick" href="/chores">+ Chore</a>
+        <a class="quick" href="/devices">Devices</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>Tasks</h2>
+        <a class="muted" href="/tasks">view</a>
+      </div>
+      {% if tasks|length == 0 %}
+        <div class="muted">All clear.</div>
+      {% else %}
+        <ul class="list">
+          {% for t in tasks %}
+            <li><b>{{ t.title }}</b>{% if t.due_ts %} <span class="muted">{{ t.due_ts }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>Chores</h2>
+        <a class="muted" href="/chores">view</a>
+      </div>
+      {% if chores|length == 0 %}
+        <div class="muted">No chores set.</div>
+      {% else %}
+        <ul class="list">
+          {% for c in chores %}
+            <li><b>{{ c.title }}</b> <span class="muted">{{ c.cadence }}</span></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>Weather</h2>
+      </div>
+      <div class="muted">{{ weather.summary }}</div>
+      {% if weather.temp is not none %}
+        <div class="big">{{ weather.temp }}°</div>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>News</h2>
+      </div>
+      <ul class="list">
+        {% for i in rss %}
+          <li>{{ i.title }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </aside>
+</div>
+
+{% endblock %}

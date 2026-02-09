@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-head">
+  <h1>Tasks</h1>
+</div>
+
+<section class="card">
+  <h2>Add Task</h2>
+  <form method="post" action="/tasks/add" class="form-grid">
+    <label>Title
+      <input name="title" placeholder="e.g., Pay utilities" />
+    </label>
+    <label>Due (optional)
+      <input name="due_ts" placeholder="2026-02-06 10:00" />
+    </label>
+    <label>Priority
+      <select name="priority">
+        <option value="1">High</option>
+        <option value="2" selected>Medium</option>
+        <option value="3">Low</option>
+      </select>
+    </label>
+    <button class="btn">Add</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>All Tasks</h2>
+  {% if tasks|length == 0 %}
+    <div class="muted">No tasks.</div>
+  {% else %}
+    <ul class="list">
+      {% for t in tasks %}
+        <li class="row">
+          <div>
+            <b class="{% if t.status=='done' %}done{% endif %}">{{ t.title }}</b>
+            <div class="muted">
+              {% if t.due_ts %}Due: {{ t.due_ts }} · {% endif %}
+              Priority: {{ t.priority }} · Status: {{ t.status }}
+            </div>
+          </div>
+          <div class="row-actions">
+            {% if t.status!='done' %}
+              <form method="post" action="/tasks/done/{{ t.id }}"><button class="btn">Done</button></form>
+            {% else %}
+              <form method="post" action="/tasks/open/{{ t.id }}"><button class="btn btn-ghost">Reopen</button></form>
+            {% endif %}
+            <form method="post" action="/tasks/delete/{{ t.id }}"><button class="btn btn-ghost">Delete</button></form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+
+{% endblock %}

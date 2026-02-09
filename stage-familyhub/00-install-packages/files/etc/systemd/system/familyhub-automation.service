@@ -1,0 +1,17 @@
+[Unit]
+Description=FamilyHub Automation Engine
+After=network-online.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+EnvironmentFile=/opt/familyhub/config/familyhub.env
+WorkingDirectory=/opt/familyhub/app
+ExecStart=/opt/familyhub/venv/bin/python -c "from services.automation_engine import run_loop; run_loop(30)"
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

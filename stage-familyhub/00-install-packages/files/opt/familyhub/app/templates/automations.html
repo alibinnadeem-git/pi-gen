@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-head">
+  <h1>Automations</h1>
+  <div class="muted">Time-based rules in v1 (MQTT triggers can be added next)</div>
+</div>
+
+<section class="card">
+  <h2>Add Automation</h2>
+  <form method="post" action="/automations/add" class="form-grid">
+    <label>Name
+      <input name="name" placeholder="Weekdays 07:00 Morning Routine" />
+    </label>
+    <label>Enabled
+      <select name="enabled">
+        <option value="1" selected>Yes</option>
+        <option value="0">No</option>
+      </select>
+    </label>
+    <label>Rule JSON
+      <textarea name="rule_json" rows="8" placeholder='{"trigger":{"type":"time","at":"07:00"},"conditions":[{"type":"weekday","value":[1,2,3,4,5]}],"actions":[{"type":"announcement","command":"post","title":"Good morning","body":"Plan your day"},{"type":"mqtt","topic":"home/lr/light/set","payload":"ON"}]}'></textarea>
+    </label>
+    <button class="btn">Add</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Existing</h2>
+  {% if automations|length == 0 %}
+    <div class="muted">No automations.</div>
+  {% else %}
+    <ul class="list">
+      {% for a in automations %}
+        <li class="row">
+          <div>
+            <b>{{ a.name }}</b>
+            <div class="muted">Enabled: {{ a.enabled }} · Created: {{ a.created_at }}</div>
+          </div>
+          <div class="row-actions">
+            <form method="post" action="/automations/toggle/{{ a.id }}">
+              <button class="btn">{{ "Disable" if a.enabled else "Enable" }}</button>
+            </form>
+            <form method="post" action="/automations/delete/{{ a.id }}">
+              <button class="btn btn-ghost">Delete</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+
+{% endblock %}
