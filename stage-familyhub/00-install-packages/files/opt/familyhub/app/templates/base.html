@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ APP_TITLE }}</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body class="orientation-{{ ui_orientation }}">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">FH</div>
+      <div class="title">{{ APP_TITLE }}</div>
+    </div>
+
+    <nav class="nav">
+      <a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+      <a href="/calendar" class="{% if request.path.startswith('/calendar') %}active{% endif %}">Calendar</a>
+      <a href="/tasks" class="{% if request.path.startswith('/tasks') %}active{% endif %}">Tasks</a>
+      <a href="/chores" class="{% if request.path.startswith('/chores') %}active{% endif %}">Chores</a>
+      <a href="/lists" class="{% if request.path.startswith('/lists') %}active{% endif %}">Lists</a>
+      <a href="/notes" class="{% if request.path.startswith('/notes') %}active{% endif %}">Notes</a>
+      <a href="/meals" class="{% if request.path.startswith('/meals') %}active{% endif %}">Meals</a>
+      <a href="/devices" class="{% if request.path.startswith('/devices') %}active{% endif %}">Devices</a>
+      <a href="/automations" class="{% if request.path.startswith('/automations') %}active{% endif %}">Automations</a>
+      <a href="/settings" class="{% if request.path.startswith('/settings') %}active{% endif %}">Settings</a>
+    </nav>
+
+    <div class="actions">
+      <button id="toggleOrientationBtn" class="btn btn-ghost">Switch</button>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

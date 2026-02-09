@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-head">
+  <h1>Chores</h1>
+</div>
+
+<section class="card">
+  <h2>Add Chore</h2>
+  <form method="post" action="/chores/add" class="form-grid">
+    <label>Title
+      <input name="title" placeholder="e.g., Take out trash" />
+    </label>
+    <label>Cadence
+      <select name="cadence">
+        <option value="daily">Daily</option>
+        <option value="weekly" selected>Weekly</option>
+        <option value="monthly">Monthly</option>
+      </select>
+    </label>
+    <label>Points
+      <input name="points" value="1" />
+    </label>
+    <button class="btn">Add</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>All Chores</h2>
+  {% if chores|length == 0 %}
+    <div class="muted">No chores.</div>
+  {% else %}
+    <ul class="list">
+      {% for c in chores %}
+        <li class="row">
+          <div>
+            <b>{{ c.title }}</b>
+            <div class="muted">Cadence: {{ c.cadence }} · Points: {{ c.points }} · Next due: {{ c.next_due_ts }}</div>
+          </div>
+          <div class="row-actions">
+            <form method="post" action="/chores/done/{{ c.id }}"><button class="btn">Mark Done</button></form>
+            <form method="post" action="/chores/delete/{{ c.id }}"><button class="btn btn-ghost">Delete</button></form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+
+{% endblock %}

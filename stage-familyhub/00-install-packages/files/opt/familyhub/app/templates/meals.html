@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-head">
+  <h1>Meals</h1>
+  <div class="muted">{{ date }}</div>
+</div>
+
+<section class="card">
+  <h2>Add Meal</h2>
+  <form method="post" action="/meals/add" class="form-grid">
+    <label>Date
+      <input name="date" value="{{ date }}" />
+    </label>
+    <label>Type
+      <select name="meal_type">
+        <option value="breakfast">Breakfast</option>
+        <option value="lunch">Lunch</option>
+        <option value="dinner" selected>Dinner</option>
+      </select>
+    </label>
+    <label>Title
+      <input name="title" placeholder="e.g., Chicken salad" />
+    </label>
+    <label>Notes (optional)
+      <input name="notes" />
+    </label>
+    <button class="btn">Add</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Planned Meals</h2>
+  {% if meals|length == 0 %}
+    <div class="muted">No meals planned.</div>
+  {% else %}
+    <ul class="list">
+      {% for m in meals %}
+        <li class="row">
+          <div>
+            <b>{{ m.meal_type|capitalize }}:</b> {{ m.title }}
+            {% if m.notes %}<div class="muted">{{ m.notes }}</div>{% endif %}
+          </div>
+          <form method="post" action="/meals/delete/{{ m.id }}">
+            <button class="btn btn-ghost">Delete</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+
+{% endblock %}

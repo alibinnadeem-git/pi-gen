@@ -1,0 +1,19 @@
+[Unit]
+Description=FamilyHub UI/API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+EnvironmentFile=/opt/familyhub/config/familyhub.env
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/pi/.Xauthority
+WorkingDirectory=/opt/familyhub/app
+ExecStart=/opt/familyhub/venv/bin/gunicorn -w 1 -b 127.0.0.1:8080 familyhub:app
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

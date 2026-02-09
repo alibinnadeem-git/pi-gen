@@ -1,0 +1,17 @@
+[Unit]
+Description=FamilyHub Dashboard Placeholder Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+EnvironmentFile=/opt/familyhub/config/familyhub.env
+WorkingDirectory=/opt/familyhub/app
+ExecStart=/bin/bash -c "while true; do sleep 3600; done"
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

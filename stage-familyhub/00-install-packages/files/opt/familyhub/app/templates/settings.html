@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-head">
+  <h1>Settings</h1>
+</div>
+
+<section class="card">
+  <h2>Orientation</h2>
+
+  <form method="post" action="/settings/orientation" class="row">
+    <select name="ui_orientation">
+      <option value="landscape" {% if s.ui_orientation=='landscape' %}selected{% endif %}>Landscape (Echo Show style)</option>
+      <option value="portrait" {% if s.ui_orientation=='portrait' %}selected{% endif %}>Portrait (Wall calendar style)</option>
+    </select>
+    <button class="btn">Apply</button>
+  </form>
+
+  <div class="muted">Current UI orientation: <b>{{ s.ui_orientation }}</b></div>
+</section>
+
+<section class="card">
+  <h2>Physical display rotation</h2>
+  <form method="post" action="/settings/rotate_enabled" class="row">
+    <select name="rotate_display_on_toggle">
+      <option value="1" {% if s.rotate_display_on_toggle=='1' %}selected{% endif %}>Enabled</option>
+      <option value="0" {% if s.rotate_display_on_toggle!='1' %}selected{% endif %}>Disabled</option>
+    </select>
+    <button class="btn">Save</button>
+  </form>
+  <div class="muted">Stored rotation: <b>{{ s.display_rotation }}</b></div>
+</section>
+
+{% endblock %}

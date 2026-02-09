@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-head">
+  <h1>Lists</h1>
+</div>
+
+<section class="card">
+  <h2>Create List</h2>
+  <form method="post" action="/lists/add" class="form-grid">
+    <label>Name
+      <input name="name" placeholder="e.g., Hardware store" />
+    </label>
+    <label>Type
+      <select name="type">
+        <option value="grocery">Grocery</option>
+        <option value="shopping">Shopping</option>
+        <option value="custom" selected>Custom</option>
+      </select>
+    </label>
+    <button class="btn">Create</button>
+  </form>
+</section>
+
+<section class="card">
+  <div class="split">
+    <div>
+      <h2>Lists</h2>
+      <ul class="list">
+        {% for l in lists %}
+          <li>
+            <a href="/lists?id={{ l.id }}" class="{% if l.id==selected_id %}active-link{% endif %}">{{ l.name }}</a>
+            <span class="muted">({{ l.type }})</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div>
+      <h2>Items</h2>
+      <form method="post" action="/lists/{{ selected_id }}/item" class="row">
+        <input name="text" placeholder="Add item..." />
+        <button class="btn">Add</button>
+      </form>
+
+      <ul class="list">
+        {% for it in items %}
+          <li class="row">
+            <form method="post" action="/list-items/toggle/{{ it.id }}">
+              <button class="btn btn-ghost">{{ "☑ " if it.checked else "☐ " }}</button>
+            </form>
+            <div class="{% if it.checked %}done{% endif %}">{{ it.text }}</div>
+            <form method="post" action="/list-items/delete/{{ it.id }}">
+              <button class="btn btn-ghost">✕</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

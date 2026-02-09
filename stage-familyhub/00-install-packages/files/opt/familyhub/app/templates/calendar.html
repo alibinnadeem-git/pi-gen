@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-head">
+  <h1>Calendar</h1>
+  <div class="muted">Next 7 days</div>
+</div>
+
+<section class="card">
+  <h2>Add Event</h2>
+  <form method="post" action="/calendar/add" class="form-grid">
+    <label>Calendar
+      <select name="calendar_id">
+        {% for c in calendars %}
+          <option value="{{ c.id }}">{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Title
+      <input name="title" placeholder="e.g., Soccer practice" />
+    </label>
+    <label>Start (YYYY-MM-DD HH:MM)
+      <input name="start_ts" placeholder="2026-02-05 18:00" />
+    </label>
+    <label>End (optional)
+      <input name="end_ts" placeholder="2026-02-05 19:00" />
+    </label>
+    <label>Location (optional)
+      <input name="location" placeholder="Field 2" />
+    </label>
+    <label>Notes (optional)
+      <input name="notes" placeholder="Bring water" />
+    </label>
+    <button class="btn">Add</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Upcoming</h2>
+  {% if events|length == 0 %}
+    <div class="muted">No events scheduled.</div>
+  {% else %}
+    <ul class="list">
+      {% for e in events %}
+        <li class="row">
+          <div>
+            <span class="pill" style="background: {{ e.cal_color or '#444' }}"></span>
+            <b>{{ e.title }}</b>
+            <div class="muted">{{ e.start_ts }}{% if e.end_ts %} → {{ e.end_ts }}{% endif %}</div>
+          </div>
+          <form method="post" action="/calendar/delete/{{ e.id }}">
+            <button class="btn btn-ghost">Delete</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+
+{% endblock %}

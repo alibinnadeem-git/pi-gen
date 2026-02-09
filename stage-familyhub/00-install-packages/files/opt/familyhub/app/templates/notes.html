@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-head">
+  <h1>Notes</h1>
+</div>
+
+<section class="card">
+  <h2>Add Note</h2>
+  <form method="post" action="/notes/add" class="form-grid">
+    <label>Title (optional)
+      <input name="title" />
+    </label>
+    <label>Body
+      <input name="body" placeholder="Quick note..." />
+    </label>
+    <label>
+      <select name="pinned">
+        <option value="0" selected>Not pinned</option>
+        <option value="1">Pinned</option>
+      </select>
+    </label>
+    <button class="btn">Add</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>All Notes</h2>
+  {% if notes|length == 0 %}
+    <div class="muted">No notes.</div>
+  {% else %}
+    <ul class="list">
+      {% for n in notes %}
+        <li class="row">
+          <div>
+            <b>{{ n.title or "Note" }}</b>
+            {% if n.pinned %}<span class="badge">PINNED</span>{% endif %}
+            <div class="muted">{{ n.body }}</div>
+          </div>
+          <div class="row-actions">
+            <form method="post" action="/notes/pin/{{ n.id }}"><button class="btn btn-ghost">Pin</button></form>
+            <form method="post" action="/notes/delete/{{ n.id }}"><button class="btn btn-ghost">Delete</button></form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+
+{% endblock %}
